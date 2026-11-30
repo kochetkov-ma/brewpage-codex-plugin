@@ -60,9 +60,9 @@ choices before sending anything. See [the skill workflow](skills/brewpage-publis
 > every signed-in client. Without sign-in, each page is kept by an owner token that
 > only that client holds. If the client offers it, start sign-in next to BrewPage in
 > its MCP server list (often **Authenticate**). Pages published before you sign in
-> stay where they are; add one to your account with its management link at
-> https://account.brewpage.app/claim. Steps for every client:
-> https://brewpage.app/integrations#mcp-sign-in
+> stay where they are; to add one to your account, open
+> https://account.brewpage.app/claim and paste its management link. Steps for every
+> client: https://brewpage.app/integrations#mcp-sign-in
 
 | Content | API |
 |---------|-----|
