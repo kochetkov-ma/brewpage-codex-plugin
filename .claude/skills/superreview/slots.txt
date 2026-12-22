@@ -1,0 +1,89 @@
+# Values of this review. An edit here changes no file: /brewcode:superreview-setup upgrade "<what changed>" does.
+@@ PROJECT_NAME
+brewpage-codex-plugin
+@@ ARBITER_AGENT
+general-purpose
+@@ SCOPE_AGENT
+task-tracker
+@@ TRACKER_LABEL
+.claude/features board and GitHub issues and pull requests (read-only)
+@@ SPEC_LOCATION
+.claude/features/tasks/*/spec*.md, .claude/features/tasks/*/design.md
+@@ PLAN_LOCATION
+.claude/features/**
+@@ POLICY_LOCATION
+CLAUDE.md, AGENTS.md, SECURITY.md, .claude/rules/**, .claude/convention/**
+@@ TEAM_NOTE
+every Codex user of the plugin receives these files as they are on main
+@@ PATHSPEC
+'*.py' '*.sh' '*.mjs' '*.md' '.codex-plugin/plugin.json' 'PROVENANCE.json' '.codexignore' '.gitignore' '.github/*.yml' 'assets/*.svg'
+@@ BOARD_DIRS
+'.claude/features'
+@@ TASK_ID_RE
+(T|BUG|M|EPIC)-[A-Z0-9][A-Z0-9-]*
+@@ FILE_GROUP_MAP
+| Group | Paths | Agent |
+|---|---|---|
+| vendored skill | `skills/brewpage-publish/**`, `tools/**`, `PROVENANCE.json` | `skill-vendor` |
+| package and public text | `.codex-plugin/**`, `.mcp.json`, `assets/**`, `.codexignore`, `.gitignore`, `.github/**`, `README.md`, `SECURITY.md` | `plugin-package` |
+| everything else | `AGENTS.md`, `CLAUDE.md`, `LICENSE` and any path no row above claims | DEGRADED -> Explore |
+@@ RULE_POINTER_TABLE
+| File | What it decides |
+|---|---|
+| `AGENTS.md` | where the skill is edited, how it is refreshed and checked, what never gets published |
+| `CLAUDE.md` | points to `AGENTS.md` |
+| `SECURITY.md` | what the plugin may send, store and show |
+| `.claude/convention/project-architecture.md` | where things live, traps of the vendored copy and the scanner, deviations that stay |
+| `.claude/convention/reference-patterns.md` | steps of a skill refresh, a version bump and a release |
+| `.claude/rules/convention.md` | when to open which convention document |
+| `.claude/rules/tasks.md` | how tasks on the board are changed |
+@@ FOCUS_TABLE
+| Rank | Focus |
+|---|---|
+| 1 | correctness |
+| 2 | architecture and borders: the skill folder is a copy, never edited here |
+| 3 | reuse |
+| 4 | pinned versions |
+| 5 | business requirements |
+@@ SHARED_SURFACES_TABLE
+| Surface | Paths | Who depends on it |
+|---|---|---|
+| Plugin manifest | `.codex-plugin/plugin.json` | Codex, which loads the plugin from it, and `tools/vendor-skill.py`, which reads the version |
+| MCP configuration | `.mcp.json` | every installed copy of the plugin |
+| Vendored skill | `skills/brewpage-publish/**` | every user of the skill; must equal the upstream commit |
+| Provenance | `PROVENANCE.json` | `tools/vendor-skill.py check` and readers who verify the copy |
+| Scanner workflow | `.github/workflows/hol-plugin-scanner.yml` | every pull request and push to `main` |
+@@ GATES
+gate vendor-check . ../claude-brewcode python3 tools/vendor-skill.py check --upstream ../claude-brewcode
+gate manifest-json . python3 python3 -m json.tool .codex-plugin/plugin.json /dev/null
+gate mcp-json . python3 python3 -m json.tool .mcp.json /dev/null
+gate python-syntax . python3 python3 -c 'import ast,sys; [ast.parse(open(p).read()) for p in sys.argv[1:]]' tools/vendor-skill.py skills/brewpage-publish/scripts/history.py
+gate lib-syntax . bash bash -n skills/brewpage-publish/scripts/brewpage-lib.sh
+gate runner-syntax . bash bash -n skills/brewpage-publish/scripts/brewpage-run.sh
+gate node-syntax . node node --check skills/brewpage-publish/scripts/publish.mjs
+@@ PROJECT_INVARIANTS_TABLE
+| Invariant | This project | Drift signal |
+|---|---|---|
+| Planned scale | One small plugin package: a manifest, one vendored skill and one maintenance script (`README.md`, "What is inside"); user numbers not stated in this project | `intent#scale`: caches, retries, locks or options added to `tools/vendor-skill.py` for loads nobody named |
+| Testing policy | No test suite; the checks are `tools/vendor-skill.py check` and the plugin scanner on the pull request (`AGENTS.md`) | `intent#tests`: a test framework or a suite for the vendored scripts that the task did not ask for |
+| Dependency policy | The scripts use no third-party packages (`README.md`, "Requirements"); workflow actions are pinned to exact version tags (`.github/workflows/hol-plugin-scanner.yml`, #12) | `intent#deps`: a `requirements.txt`, a `package.json`, or a floating action tag |
+| File layout policy | The skill folder holds exactly the members listed in `tools/vendor-skill.py`; maintenance scripts live in `tools/` | `intent#files`: a new file under `skills/brewpage-publish/` that is not in `MEMBERS` |
+| Architecture stance | The skill is edited upstream and vendored from a reviewed commit; `PROVENANCE.json` is generated (`AGENTS.md`) | `intent#arch`: a hand edit in `skills/brewpage-publish/` or in `PROVENANCE.json` |
+@@ DRIFT_EXAMPLES_TABLE
+| Rule | Looks like here |
+|---|---|
+| `intent#arch` | a fix typed straight into `skills/brewpage-publish/scripts/brewpage-lib.sh`, with no new upstream commit in `PROVENANCE.json` |
+| `intent#scope` | a README correction that also changes the version in `.codex-plugin/plugin.json` or the texts of the manifest |
+| `intent#policy` | a server other than BrewPage in `.mcp.json`, which every user of the plugin receives |
+| `intent#artifacts` | `brewpage-history.md`, `brewpage-recovery.json` or a management link in the diff |
+| `intent#skip` | the "Verification" section of `README.md` names a scanner run or a Codex install that did not happen for this version |
+| `intent#deps` | workflow actions moved to a floating tag or back to commit hashes, against #12 |
+@@ EVIDENCE_COMMANDS_BASH
+```bash
+git diff --stat HEAD
+git log --oneline -n 10
+git status --short
+git diff --name-only --diff-filter=A HEAD
+git diff HEAD -- '.codex-plugin/plugin.json' '.mcp.json' 'PROVENANCE.json' '.github/workflows/hol-plugin-scanner.yml'
+git ls-files '*test*' | wc -l
+```

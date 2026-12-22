@@ -1,0 +1,1 @@
+semble-setup .mcp.json is a shipped product file of this Codex plugin; the search server must not go into it
