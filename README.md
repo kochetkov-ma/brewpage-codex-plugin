@@ -35,9 +35,9 @@ Codex User-Agent in `PROVENANCE.json`. Recheck the refreshed package with
 
 ## Verification
 
-Codex CLI 0.171.0 verified all twelve skill members in an isolated 0.2.2
-candidate install. The [HOL Plugin Scanner run](https://github.com/kochetkov-ma/brewpage-codex-plugin/actions/runs/45058780494)
-succeeded on the tree of commit `74b97c9`, with no findings.
+Codex CLI 0.179.0 verified all thirteen skill members in an isolated 0.2.3
+candidate install. The [HOL Plugin Scanner run](https://github.com/kochetkov-ma/brewpage-codex-plugin/actions/runs/51053529902)
+succeeded on the tree of commit `c8d6ed2`, with no findings in the plugin files.
 
 ## Use it
 
