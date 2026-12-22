@@ -23,8 +23,8 @@ scripts) is MIT-licensed.
 
 The skill is a copy of the MIT-licensed BrewPage publishing skill from
 [kochetkov-ma/claude-brewcode](https://github.com/kochetkov-ma/claude-brewcode)
-(`openclaw/brewpage-publish`, commit `cc19e2fc02ae4752b32d4e1ada4e275cd810f58b`),
-with its User-Agent set to `brewpage-codex/0.2.2`. See [the member inventory](PROVENANCE.json).
+(`openclaw/brewpage-publish`, commit `93f5aa5f46c174457bf5e098c29e35e179d4608c`),
+with its User-Agent set to `brewpage-codex/0.2.3`. See [the member inventory](PROVENANCE.json).
 
 For a skill refresh, use `python3 tools/vendor-skill.py vendor --upstream
 ../claude-brewcode --commit <reviewed-full-commit>` after setting the new version
@@ -76,8 +76,8 @@ choices before sending anything. See [the skill workflow](skills/brewpage-publis
 
 Pages expire: default 15 days, 1 to 30 days (up to 90 with an optional free profile
 at [account.brewpage.app](https://account.brewpage.app)). An HTML or Markdown page
-or a file is up to 5 MB; a site is up to 200 files and 20 MB. Current values:
-`https://brewpage.app/api/limits`.
+or a file is up to 5 MB, a video up to 20 MB; a site is up to 300 files and 20 MB.
+Current values: `https://brewpage.app/api/limits`.
 
 ## Privacy
 
