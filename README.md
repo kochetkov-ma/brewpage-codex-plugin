@@ -23,8 +23,8 @@ scripts) is MIT-licensed.
 
 The skill is a copy of the MIT-licensed BrewPage publishing skill from
 [kochetkov-ma/claude-brewcode](https://github.com/kochetkov-ma/claude-brewcode)
-(`openclaw/brewpage-publish`, commit `93f5aa5f46c174457bf5e098c29e35e179d4608c`),
-with its User-Agent set to `brewpage-codex/0.2.3`. See [the member inventory](PROVENANCE.json).
+(`openclaw/brewpage-publish`, commit `f3a7c298886fa7e550b6c1fdb081cf20deab926b`),
+with its User-Agent set to `brewpage-codex/0.2.4`. See [the member inventory](PROVENANCE.json).
 
 For a skill refresh, use `python3 tools/vendor-skill.py vendor --upstream
 ../claude-brewcode --commit <reviewed-full-commit>` after setting the new version
@@ -35,9 +35,9 @@ Codex User-Agent in `PROVENANCE.json`. Recheck the refreshed package with
 
 ## Verification
 
-Codex CLI 0.179.0 verified all thirteen skill members in an isolated 0.2.3
-candidate install. The [HOL Plugin Scanner run](https://github.com/kochetkov-ma/brewpage-codex-plugin/actions/runs/51053529902)
-succeeded on the tree of commit `c8d6ed2`, with no findings in the plugin files.
+Codex CLI 0.179.0 verified all thirteen skill members in an isolated 0.2.4
+candidate install. The [HOL Plugin Scanner run](https://github.com/kochetkov-ma/brewpage-codex-plugin/actions/runs/51325974091)
+succeeded on the tree of commit `f4623c2`, with no findings in the plugin files.
 
 ## Use it
 
@@ -53,6 +53,11 @@ The skill uses the available BrewPage MCP tools for supported operations. When a
 permitted HTTPS fallback is needed, it can upload local bytes through the bundled
 runner. Drafts stay local. For a write, the skill resolves publication and owner
 choices before sending anything. See [the skill workflow](skills/brewpage-publish/SKILL.md).
+
+The bundled runner gives every BrewPage request 10 seconds to connect and 300 seconds
+in total, upload included. If a publish gets no answer, the error says either that
+nothing was sent, so nothing was published and you can simply try again, or that the
+page may already exist, so check before you try again.
 
 > **Remote MCP: sign-in recommended.** BrewPage works without signing in, so most
 > AI clients never ask you to. Start sign-in once in your client, and the pages you
@@ -94,8 +99,8 @@ Current values: `https://brewpage.app/api/limits`.
 
 ## Requirements
 
-macOS, Linux or WSL with `bash`, `curl`, `jq` and `python3`; sites also need `node`,
-`zip` and `unzip`. The scripts use no third-party packages.
+macOS, Linux or WSL with `bash`, `curl`, `jq` and `python3`; local files and sites also
+need `node`, and sites need `zip` and `unzip`. The scripts use no third-party packages.
 
 ## Related
 
