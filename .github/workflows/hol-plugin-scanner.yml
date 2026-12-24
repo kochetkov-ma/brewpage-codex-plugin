@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: HOL Plugin Scanner
-        uses: hashgraph-online/ai-plugin-scanner-action@v1.2.824
+        uses: hashgraph-online/ai-plugin-scanner-action@v1.2.829
         with:
           plugin_dir: "."
           mode: scan
