@@ -1,5 +1,6 @@
 ---
 name: plugin-package
+update_every: 10d
 description: "Maintains the Codex plugin manifest and version, MCP config, assets, ignore files, scanner workflow, README and security policy. Triggers: bump the version, plugin manifest, README, scanner finding, screenshots, security policy."
 model: inherit
 tools: Read, Write, Edit, Bash

@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-23"
+update_every: 10d
+---
+
 # BrewPage Codex plugin
 
 This repository packages a Codex plugin, not the hosted MCP server. Check the [manifest](.codex-plugin/plugin.json) and [MCP configuration](.mcp.json) when changing discovery or connection instructions.

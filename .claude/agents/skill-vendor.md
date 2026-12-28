@@ -1,5 +1,6 @@
 ---
 name: skill-vendor
+update_every: 10d
 description: "Refreshes and verifies the vendored BrewPage skill, its vendor script and PROVENANCE.json against an upstream commit. Triggers: refresh the skill, vendor, upstream commit, provenance, vendor check fails, skill script bug."
 model: inherit
 tools: Read, Write, Edit, Bash
