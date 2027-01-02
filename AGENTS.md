@@ -5,6 +5,8 @@ update_every: 10d
 
 # BrewPage Codex plugin
 
+Before creating or editing a file with `update_every`, read `.claude/freshness.md` once per session and follow it.
+
 This repository packages a Codex plugin, not the hosted MCP server. Check the [manifest](.codex-plugin/plugin.json) and [MCP configuration](.mcp.json) when changing discovery or connection instructions.
 
 - See the [README](README.md) for requirements and refresh steps. Fix the skill in `claude-brewcode/brewdoc/skills/publish` or, for text inserted by the sync script, fix the script itself. From `claude-brewcode`, run `node .codex/scripts/sync-brewpage-publish.mjs` to regenerate `openclaw/brewpage-publish`. Edit only `LICENSE`, `README.md` and the OpenClaw version there by hand. Then refresh the [vendored skill](skills/brewpage-publish/SKILL.md) and its references from the reviewed commit. Preserve the generated `PROVENANCE.json`.
